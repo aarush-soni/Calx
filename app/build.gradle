@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.calx.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.calx.app'
+        minSdk 26
+        targetSdk 34
+        versionCode Integer.parseInt((project.findProperty('appCode') ?: '1').toString())
+        versionName (project.findProperty('appVersion') ?: '1.0.0').toString()
+    }
+
+    signingConfigs {
+        release {
+            // Fixed key so every release can be installed over the previous one.
+            storeFile file('calx.keystore')
+            storePassword 'calx123'
+            keyAlias 'calx'
+            keyPassword 'calx123'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
